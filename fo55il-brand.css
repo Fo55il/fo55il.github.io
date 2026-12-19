@@ -5,3 +5,10 @@
 
 /* Render the full, square artwork without cutting off its lettering. */
 .wordmark .ff-monogram,.brand-hero .ff-monogram,.large-monogram .ff-monogram{display:block;height:auto;min-height:0;max-height:none;background-size:contain;background-position:center;aspect-ratio:1 / 1;overflow:visible}
+
+/* Header/footer: keep only the emblem next to the readable live wordmark. */
+.wordmark .ff-monogram{width:76px;aspect-ratio:1.65 / 1;background-size:112% auto;background-position:center 32%}
+/* Let the original audio signal visualisation be the sole hero artwork. */
+.brand-hero{display:none}
+.hero-art .signal{opacity:1}
+@media(max-width:520px){.wordmark .ff-monogram{width:64px}}
