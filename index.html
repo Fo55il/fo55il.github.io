@@ -21,6 +21,13 @@
 @media(max-width:520px){.wordmark.brand-lockup{gap:10px}.wordmark .brand-text{font-size:19px}.wordmark .brand-text span{font-size:12px;letter-spacing:.22em}}
 
 .header,.nav,.footer .wrap{overflow:visible}.nav{flex-wrap:wrap;min-height:76px;padding-block:9px}.links{flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end;min-width:0;gap:clamp(12px,2vw,26px)}.links a{white-space:nowrap}.art-panel{flex-wrap:wrap;align-items:flex-end;gap:8px 14px;line-height:1.4;bottom:22px}.art-panel strong{line-height:1.3;white-space:normal;overflow-wrap:normal}.art-panel>span{min-width:0}.art-panel>span:last-child{margin-left:auto}.hero-art{min-width:0}.hero .wrap>div{min-width:0}@media(max-width:800px){.nav{padding-block:12px}.links{justify-content:flex-start}}@media(max-width:520px){.links{justify-content:center;flex-basis:100%}.nav{justify-content:center}.art-panel{bottom:19px}.art-panel>span:first-child{display:block!important;max-width:100%}.art-panel>span:last-child{display:none}.art-panel strong{font-size:14px;letter-spacing:.12em}}
+
+/* Actual plugin screenshots: fit the entire GUI, never crop a control. */
+.product-art{height:auto;aspect-ratio:1.45 / 1}
+.product-art.screenshot{background:#111;cursor:zoom-in;overflow:hidden}
+.product-art.screenshot:before{display:none}
+.product-art.screenshot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+
 </style>
 <link rel="stylesheet" href="fo55il-brand.css?v=clean-header-20261219">
 </head>
@@ -50,14 +57,21 @@ const products=[
 {name:"Laserdome",kind:"midi",type:"Sequencer",art:"seq",desc:"An alternative sequencer for discovering new rhythmic and melodic directions.",detail:"Designed around pattern exploration and controlled variation. In development."}
 ];
 const betaProjects={"Analogue Time":"analogue-time"};
+const screenshotFiles={"Analogue Time":"images/analogue-time.png","Jenesis":"images/jenesis.png","Nation":"images/nation.png"};
 const collection=document.querySelector('#collection');
 products.forEach((p,index)=>{
 const card=document.createElement('article');card.className='card';card.dataset.kind=p.kind;
+if(screenshotFiles[p.name]){
+const visual=document.createElement('a');visual.className='product-art screenshot';visual.href=screenshotFiles[p.name];visual.target='_blank';visual.rel='noopener';visual.setAttribute('aria-label','View '+p.name+' plugin interface full size');
+const screenshot=document.createElement('img');screenshot.src=screenshotFiles[p.name];screenshot.alt=p.name+' plugin interface';screenshot.loading='lazy';screenshot.decoding='async';visual.append(screenshot);card.append(visual);
+}else{
 const visual=document.createElement('div');visual.className='product-art '+p.art;visual.setAttribute('aria-hidden','true');
 const glyph=document.createElement('div');glyph.className='glyph';
 const count=p.art==='seq'?48:p.art==='surface'?12:46;
 for(let i=0;i<count;i++){const bar=document.createElement('i');let h=12+78*Math.abs(Math.sin((i+index*3)*.21)*Math.cos(i*.087+index));bar.style.setProperty('--h',h+'%');if(p.art==='seq'&&((i*7+index*3)%13<4))bar.className='active';glyph.append(bar)}
 visual.append(glyph);card.append(visual);
+}
+
 const content=document.createElement('div');content.className='cardbody';
 content.innerHTML='<span class="type">'+p.type+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><details><summary>Explore project</summary><p>'+p.detail+'</p></details>';
 if(betaProjects[p.name]){const link=document.createElement("a");link.className="card-beta";link.href="https://fo55il-factory-private-beta.hueddolphin3.chatgpt.site";link.textContent="Private beta downloads";content.append(link)}
