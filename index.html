@@ -44,6 +44,7 @@
 <footer class="footer"><div class="wrap"><a href="#home" class="wordmark brand-lockup" aria-label="FO55IL Factory home"><span class="ff-monogram" aria-hidden="true"><i class="ff-left"></i><i class="ff-right"></i></span><span class="brand-text">FO55IL<span>FACTORY</span></span></a><small>© 2026 FO55IL FACTORY</small><a href="#home">Back to top</a></div></footer>
 <script>
 const products=[
+{name:"Strata",kind:"effect",type:"Vintage dual filter bank",art:"wave",desc:"Two analogue-inspired filters with five selectable models, series or parallel routing and expressive bipolar modulation.",detail:"Ladder 24, K35 low-pass and high-pass, SEM multimode and EMS diode ladder. Four assignable 16-step modulators, shape and envelope editing, drive, self-oscillation control, 4x/8x oversampling, LED meters and a resizable rack. Private beta v0.1.9 with an illustrated user manual and installation guide."},
 {name:"Analogue Time",kind:"effect",type:"Time-based effect",art:"wave",desc:"An analogue-inspired approach to delays, modulation and spacious time processing.",detail:"Designed for character, movement and experimental echoes. A project exploring the musicality of analogue time-based processing."},
 {name:"Quadrant",kind:"midi",type:"Generative MIDI",art:"seq",desc:"Multiple interacting rhythm and pitch lanes for evolving musical patterns.",detail:"Explore probability, scales, ratchets, swing and repeatable randomness as part of your creative workflow."},
 {name:"Chimera",kind:"instrument",type:"Loop instrument",art:"wave",desc:"Combine audio loops into composite rhythms, textures and unexpected variations.",detail:"Four source loops, slice-based variation, per-loop mixing and creative processing form the basis of the design."},
@@ -56,8 +57,8 @@ const products=[
 {name:"Basement",kind:"instrument",type:"Experimental synthesis",art:"synth",desc:"Resonators, physical modelling and modulation in a layered sound design environment.",detail:"A synthesis research project focused on unusual textures and organic movement. In development."},
 {name:"Laserdome",kind:"midi",type:"Sequencer",art:"seq",desc:"An alternative sequencer for discovering new rhythmic and melodic directions.",detail:"Designed around pattern exploration and controlled variation. In development."}
 ];
-const betaProjects={"Analogue Time":"analogue-time"};
-const screenshotFiles={"Chimera":"images/chimera-ui.svg","Analogue Time":"images/analogue-time-v031.svg","Jenesis":"images/jenesis.png","Nation":"images/nation.png"};
+const betaProjects={"Strata":"strata","Analogue Time":"analogue-time","Chimera":"chimera"};
+const screenshotFiles={"Strata":"images/strata-019.webp","Chimera":"images/chimera-ui.svg","Analogue Time":"images/analogue-time-v031.svg","Jenesis":"images/jenesis.png","Nation":"images/nation.png"};
 const collection=document.querySelector('#collection');
 products.forEach((p,index)=>{
 const card=document.createElement('article');card.className='card';card.dataset.kind=p.kind;
@@ -74,7 +75,7 @@ visual.append(glyph);card.append(visual);
 
 const content=document.createElement('div');content.className='cardbody';
 content.innerHTML='<span class="type">'+p.type+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><details><summary>Explore project</summary><p>'+p.detail+'</p></details>';
-if(betaProjects[p.name]){const link=document.createElement("a");link.className="card-beta";link.href="https://fo55il-factory-private-beta.hueddolphin3.chatgpt.site";link.textContent="Private beta downloads";content.append(link)}
+if(betaProjects[p.name]){const link=document.createElement("a");link.className="card-beta";link.href="https://fo55il-factory-private-beta.hueddolphin3.chatgpt.site"+(p.name==="Analogue Time"?"":"#"+betaProjects[p.name]);link.textContent="Private beta downloads";content.append(link)}
 card.append(content);collection.append(card)
 });
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.querySelectorAll('.card').forEach(c=>c.hidden=btn.dataset.filter!=='all'&&c.dataset.kind!==btn.dataset.filter)}));
