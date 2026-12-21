@@ -74,7 +74,9 @@ const betaProjects={"Prism":"prism","Strata":"strata","Analogue Time":"analogue-
 const devBadge=()=>{const badge=document.createElement("span");badge.className="dev-badge";badge.innerHTML='<span class="lab-mark" aria-hidden="true"><i></i></span>In development';return badge};
 const screenshotFiles={"Prism":"images/prism-041-control-map.webp","Laserdome":"images/laserdome-021-control-map.webp","Strata":"images/strata-019.webp","Chimera":"images/chimera-ui.svg","Analogue Time":"images/analogue-time-v031.svg","Jenesis":"images/jenesis.png","Nation":"images/nation.png"};
 const collection=document.querySelector('#collection');
-products.forEach((p,index)=>{
+// Beta availability determines catalogue ordering, preserving each group's existing order.
+const catalogueProducts=[...products.filter(p=>Boolean(betaProjects[p.name])),...products.filter(p=>!betaProjects[p.name])];
+catalogueProducts.forEach((p,index)=>{
 const card=document.createElement('article');card.className='card';card.dataset.kind=p.kind;
 if(screenshotFiles[p.name]){
 const illustrated=p.name==='Prism'||p.name==='Laserdome';const visual=document.createElement('a');visual.className='product-art screenshot';visual.href=screenshotFiles[p.name];visual.target='_blank';visual.rel='noopener';visual.setAttribute('aria-label','View '+p.name+(illustrated?' interface illustration':' plugin interface')+' full size');
