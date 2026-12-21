@@ -27,6 +27,7 @@
 .product-art.screenshot{background:#111;cursor:zoom-in;overflow:hidden}
 .product-art.screenshot:before{display:none}
 .product-art.screenshot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.interface-note{display:block;margin:-2px 0 8px;color:var(--muted);font-size:12px;line-height:1.3}
 
 
 /* Research status: illuminated science-lab flask. */
@@ -71,13 +72,13 @@ const products=[
 ];
 const betaProjects={"Prism":"prism","Strata":"strata","Analogue Time":"analogue-time","Chimera":"chimera","Jenesis":"jenesis","Laserdome":"laserdome"};
 const devBadge=()=>{const badge=document.createElement("span");badge.className="dev-badge";badge.innerHTML='<span class="lab-mark" aria-hidden="true"><i></i></span>In development';return badge};
-const screenshotFiles={"Strata":"images/strata-019.webp","Chimera":"images/chimera-ui.svg","Analogue Time":"images/analogue-time-v031.svg","Jenesis":"images/jenesis.png","Nation":"images/nation.png"};
+const screenshotFiles={"Prism":"images/prism-041-control-map.webp","Laserdome":"images/laserdome-021-control-map.webp","Strata":"images/strata-019.webp","Chimera":"images/chimera-ui.svg","Analogue Time":"images/analogue-time-v031.svg","Jenesis":"images/jenesis.png","Nation":"images/nation.png"};
 const collection=document.querySelector('#collection');
 products.forEach((p,index)=>{
 const card=document.createElement('article');card.className='card';card.dataset.kind=p.kind;
 if(screenshotFiles[p.name]){
-const visual=document.createElement('a');visual.className='product-art screenshot';visual.href=screenshotFiles[p.name];visual.target='_blank';visual.rel='noopener';visual.setAttribute('aria-label','View '+p.name+' plugin interface full size');
-const screenshot=document.createElement('img');screenshot.src=screenshotFiles[p.name];screenshot.alt=p.name+' plugin interface';screenshot.loading='lazy';screenshot.decoding='async';visual.append(screenshot);card.append(visual);
+const illustrated=p.name==='Prism'||p.name==='Laserdome';const visual=document.createElement('a');visual.className='product-art screenshot';visual.href=screenshotFiles[p.name];visual.target='_blank';visual.rel='noopener';visual.setAttribute('aria-label','View '+p.name+(illustrated?' interface illustration':' plugin interface')+' full size');
+const screenshot=document.createElement('img');screenshot.src=screenshotFiles[p.name];screenshot.alt=p.name+(illustrated?' source-based interface illustration':' plugin interface');screenshot.loading='lazy';screenshot.decoding='async';visual.append(screenshot);card.append(visual);
 }else{
 const visual=document.createElement('div');visual.className='product-art '+p.art;visual.setAttribute('aria-hidden','true');
 const glyph=document.createElement('div');glyph.className='glyph';
@@ -88,6 +89,7 @@ visual.append(glyph);card.append(visual);
 
 const content=document.createElement('div');content.className='cardbody';
 content.innerHTML='<span class="type">'+p.type+'</span><div class="card-heading-row"><h3>'+p.name+'</h3></div><p>'+p.desc+'</p><details><summary>Explore project</summary><p>'+p.detail+'</p></details>';
+if(p.name==="Prism"||p.name==="Laserdome"){const note=document.createElement("small");note.className="interface-note";note.textContent="Interface illustration · click to enlarge";content.prepend(note)}
 if(betaProjects[p.name]){const badge=document.createElement("span");badge.className="beta-ready-badge";badge.textContent="Available in beta";content.querySelector(".card-heading-row").append(badge)}else{content.querySelector(".card-heading-row").append(devBadge())}
 if(betaProjects[p.name]){const link=document.createElement("a");link.className="card-beta";link.href="https://fo55il-factory-private-beta.hueddolphin3.chatgpt.site"+("#"+betaProjects[p.name]);link.textContent="Private beta downloads";content.append(link)}
 card.append(content);collection.append(card)
