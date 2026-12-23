@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 79" fill="none" stroke="#dededa" stroke-width="2.6" stroke-linejoin="miter">
+<path id="f" d="M54 73 V2 H99 V14 H67 V31 H91 V43 H67 V73 Z"/>
+<use href="#f" transform="translate(100 0) scale(-1 1)"/>
+</svg>
